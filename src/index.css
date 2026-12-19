@@ -1,0 +1,407 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Sora", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-bengali: "Hind Siliguri", "Plus Jakarta Sans", sans-serif;
+  --color-navy: #061A3A;
+  --color-primary: #075BFF;
+  --color-cyan-accent: #00C2FF;
+  --color-amber-accent: #FFB800;
+  --color-coral-accent: #FF6B3D;
+  --color-light-bg: #F6F9FF;
+  --color-heading: #10213D;
+  --color-body: #5B6B82;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #F6F9FF;
+    color: #10213D;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #00C2FF;
+    outline-offset: 2px;
+  }
+}
+
+.font-bengali {
+  font-family: var(--font-bengali);
+}
+
+/* Subtle engineering grid patterns */
+.bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(7, 91, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(7, 91, 255, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Glassmorphism surfaces */
+.glass-dark {
+  background: rgba(11, 35, 74, 0.58);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(16, 33, 61, 0.08);
+}
+
+/* Keyframe Animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes floatAlt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
+@keyframes floatHorizontal {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(8px, -6px, 0);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes marqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes borderShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes shineSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.8s ease-in-out infinite;
+}
+
+.animate-float-alt {
+  animation: floatAlt 6.4s ease-in-out infinite;
+}
+
+.animate-float-diag {
+  animation: floatHorizontal 7.2s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 24s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spinReverse 32s linear infinite;
+}
+
+.animate-dash-flow {
+  animation: dashFlow 2.6s linear infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 38s linear infinite;
+}
+
+.animate-marquee-fast {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 28s linear infinite;
+}
+
+.marquee-wrap:hover .animate-marquee,
+.marquee-wrap:hover .animate-marquee-fast,
+.marquee-wrap:focus-within .animate-marquee,
+.marquee-wrap:focus-within .animate-marquee-fast {
+  animation-play-state: paused;
+}
+
+/* Primary button shine sweep */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.btn-shine:hover::after {
+  animation: shineSweep 0.85s ease forwards;
+}
+
+/* Animated gradient border on hover */
+.gradient-border-card {
+  position: relative;
+  border-radius: 1.5rem;
+  padding: 1.5px;
+  background: rgba(16, 33, 61, 0.08);
+  transition: background 0.35s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+
+.gradient-border-card:hover {
+  background: linear-gradient(120deg, #075BFF, #00C2FF, #FFB800, #075BFF);
+  background-size: 260% 260%;
+  animation: borderShift 3.5s ease infinite;
+  box-shadow: 0 24px 48px -20px rgba(7, 91, 255, 0.24);
+}
+
+/* Card shine overlay */
+.card-shine-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-shine-surface::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+  z-index: 2;
+  transition: left 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-shine-surface:hover::before {
+  left: 140%;
+}
+
+/* Reveal system — opacity + transform only; never permanently hides if JS fails */
+.reveal-item {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-duration: 0.72s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-fade-up {
+  transform: translate3d(0, 28px, 0);
+}
+
+.reveal-slide-left {
+  transform: translate3d(-32px, 0, 0);
+}
+
+.reveal-slide-right {
+  transform: translate3d(32px, 0, 0);
+}
+
+.reveal-scale {
+  transform: scale(0.92);
+}
+
+.reveal-rotate {
+  transform: translate3d(0, 20px, 0) rotate(-3deg) scale(0.96);
+}
+
+.reveal-flip {
+  transform: perspective(900px) rotateX(12deg) translate3d(0, 22px, 0);
+  transform-origin: center bottom;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1) rotate(0deg) rotateX(0deg);
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float-slow,
+  .animate-float-alt,
+  .animate-float-diag,
+  .animate-spin-slow,
+  .animate-spin-reverse,
+  .animate-dash-flow,
+  .animate-marquee,
+  .animate-marquee-fast {
+    animation: none !important;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .btn-shine::after,
+  .card-shine-surface::before {
+    display: none;
+  }
+}
+
+/* Disable heavy float/parallax animations on small touch screens for crisp stability */
+@media (max-width: 767px) {
+  .animate-float-slow,
+  .animate-float-alt,
+  .animate-float-diag {
+    animation: none;
+  }
+}
+
+/* Smooth Accordion */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-content[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Subtle custom focus for nav active underline */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #00C2FF, #FFB800);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Filter tab panel gentle fade-in without layout jump */
+@keyframes filterEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-filter-enter {
+  animation: filterEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
